@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retry selected RSpec examples | rspec-rewind</title>
+  <meta name="description" content="rspec-rewind is a modern retry orchestration gem for RSpec.">
+  <link rel="icon" href="./gem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Project">
+    <a class="brand" href="./"><img src="./gem.svg" width="36" height="36" alt="">rspec-rewind</a>
+    <a href="./reference/">Reference Guide</a><a href="https://github.com/ydah/rspec-rewind">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main>
+  <div class="intro">
+    <h1>Retry selected RSpec examples</h1>
+    <p>rspec-rewind is a modern retry orchestration gem for RSpec.</p>
+    <div class="actions">
+      <a class="primary" href="#start">Get started <span aria-hidden="true">→</span></a>
+      <a href="./reference/">Reference Guide</a>
+    </div>
+  </div>
+  <div class="start" id="start">
+    <section>
+      <h2>Quick start</h2>
+      <p>Install from RubyGems with Ruby ≥ 3.1.</p>
+      <pre><code>gem install rspec-rewind</code></pre>
+      <a href="https://github.com/ydah/rspec-rewind#installation">Installation on GitHub</a>
+      <a href="https://rubygems.org/gems/rspec-rewind">Releases on RubyGems</a>
+    </section>
+    <section class="example">
+      <h2>Example <small>Ruby</small></h2>
+      <pre tabindex="0"><code>it "eventually becomes consistent", rewind: 2 do
+  expect(fetch_remote_state).to eq("ready")
+end</code></pre>
+      <a href="https://github.com/ydah/rspec-rewind#usage">View example on main <span aria-hidden="true">↗</span></a>
+    </section>
+  </div>
+</main>
+<footer>
+  <a href="https://rubygems.org/gems/rspec-rewind">RubyGems</a>
+  <a href="https://github.com/ydah/rspec-rewind#readme">README</a>
+  <a href="https://github.com/ydah/rspec-rewind/issues">Issues</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference Guide | rspec-rewind</title>
+  <meta name="description" content="rspec-rewind is a modern retry orchestration gem for RSpec.">
+  <link rel="icon" href="../gem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Project">
+    <a class="brand" href="../"><img src="../gem.svg" width="36" height="36" alt="">rspec-rewind</a>
+    <a href="https://github.com/ydah/rspec-rewind">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main class="manual">
+  <aside><details open><summary>On this page</summary>
+<a href="#usage">Usage</a>
+<a href="#per-example-controls">Per-Example Controls</a>
+<a href="#backoff">Backoff</a>
+<a href="#observability">Observability</a>
+<a href="#environment">Environment</a>
+<a href="#compatibility">Compatibility</a>
+</details></aside>
+  <article>
+    <h1>Reference Guide</h1>
+    <p>Examples and options from the <a href="https://github.com/ydah/rspec-rewind#readme">rspec-rewind README on main</a>. Check the <a href="https://rubygems.org/gems/rspec-rewind">published version</a> for release availability.</p>
+<h2 id="usage">Usage</h2>
+<p>Require <code>rspec/rewind</code> from your RSpec setup file. This installs the around hook
+automatically.</p>
+<pre><code class="language-ruby"># spec/spec_helper.rb
+require &quot;rspec/rewind&quot;
+
+RSpec::Rewind.configure do |config|
+  config.default_retries = 1
+  config.retry_on = [Net::ReadTimeout, Errno::ECONNRESET]
+  config.skip_retry_on = [NoMethodError]
+  config.backoff = RSpec::Rewind::Backoff.exponential(base: 0.1, factor: 2.0, max: 1.0)
+  config.retry_budget = 20
+  config.flaky_report_path = &quot;tmp/rspec-rewind/flaky.jsonl&quot;
+end
+</code></pre>
+<p>Retry counts are extra attempts. <code>rewind: 2</code> can run the example up to three
+times total.</p>
+<pre><code class="language-ruby">it &quot;eventually becomes consistent&quot;, rewind: 2 do
+  expect(fetch_remote_state).to eq(&quot;ready&quot;)
+end
+</code></pre>
+<h2 id="per-example-controls">Per-Example Controls</h2>
+<pre><code class="language-ruby">it &quot;retries transient API failures&quot;,
+   rewind: 3,
+   rewind_wait: 0.2,
+   rewind_retry_on: [Net::ReadTimeout, /502/],
+   rewind_skip_retry_on: [NoMethodError],
+   rewind_if: -&gt;(exception, _example) { exception.message.include?(&quot;gateway&quot;) } do
+  expect(call_api).to eq(:ok)
+end
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rewind</code></td>
+<td>Extra retry count. <code>true</code> uses the configured default; <code>false</code> disables retries.</td>
+</tr>
+<tr>
+<td><code>rewind_wait</code></td>
+<td>Fixed delay before the next attempt.</td>
+</tr>
+<tr>
+<td><code>rewind_backoff</code></td>
+<td>Numeric or callable backoff strategy.</td>
+</tr>
+<tr>
+<td><code>rewind_retry_on</code></td>
+<td>Additional retry allow-list matchers.</td>
+</tr>
+<tr>
+<td><code>rewind_skip_retry_on</code></td>
+<td>Additional retry deny-list matchers. Checked before allow-list matchers.</td>
+</tr>
+<tr>
+<td><code>rewind_if</code></td>
+<td>Predicate that decides whether the failure should retry.</td>
+</tr>
+</tbody>
+</table>
+<p><code>retry_on</code> and <code>skip_retry_on</code> matchers can be exception classes, regexps, or
+callables.</p>
+<h2 id="backoff">Backoff</h2>
+<pre><code class="language-ruby">RSpec::Rewind::Backoff.fixed(0.2)
+RSpec::Rewind::Backoff.linear(step: 0.1, max: 1.0)
+RSpec::Rewind::Backoff.exponential(base: 0.1, factor: 2.0, max: 2.0, jitter: 0.2)
+</code></pre>
+<h2 id="observability">Observability</h2>
+<p>Use callbacks when you want to send retry events to logs or metrics.</p>
+<pre><code class="language-ruby">RSpec::Rewind.configure do |config|
+  config.retry_callback = -&gt;(event) { warn &quot;[retry] #{event.example_id} attempt=#{event.attempt}&quot; }
+  config.flaky_callback = -&gt;(event) { warn &quot;[flaky] #{event.example_id}&quot; }
+end
+</code></pre>
+<p>Set <code>flaky_report_path</code> to write flaky examples as JSONL:</p>
+<pre><code class="language-ruby">RSpec::Rewind.configure do |config|
+  config.flaky_report_path = &quot;tmp/rspec-rewind/flaky.jsonl&quot;
+end
+</code></pre>
+<h2 id="environment">Environment</h2>
+<pre><code class="language-bash">RSPEC_REWIND_RETRIES=2 bundle exec rspec
+RSPEC_REWIND_DISABLE=1 bundle exec rspec
+</code></pre>
+<p><code>RSPEC_REWIND_RETRIES</code> takes priority over configured defaults and metadata.</p>
+<h2 id="compatibility">Compatibility</h2>
+<ul>
+<li>Ruby <code>&gt;= 3.1</code></li>
+<li>RSpec Core <code>&gt;= 3.12</code>, <code>&lt; 4.0</code></li>
+</ul>
+  </article>
+</main>
+<footer>
+  <a href="https://rubygems.org/gems/rspec-rewind">RubyGems</a>
+  <a href="https://github.com/ydah/rspec-rewind#readme">README</a>
+  <a href="https://github.com/ydah/rspec-rewind/issues">Issues</a>
+</footer>
+</body>
+</html>

@@ -1,23 +1,18 @@
-# rspec-rewind
+<h1 align="center">
+  <a href="https://ydah.github.io/rspec-rewind/"><img src="docs/gem.svg" width="80" alt=""></a><br>
+  rspec-rewind
+</h1>
 
-Deterministic retry orchestration for flaky RSpec examples.
+<p align="center">Deterministic retry orchestration for flaky RSpec examples.</p>
 
 <p align="center">
   <a href="https://rubygems.org/gems/rspec-rewind"><img src="https://img.shields.io/gem/v/rspec-rewind?style=flat-square&amp;label=gem&amp;color=319e8c&amp;logo=rubygems&amp;logoColor=white" alt="RubyGems version"></a>
-  <a href="https://rubygems.org/gems/rspec-rewind"><img src="https://img.shields.io/gem/dt/rspec-rewind?style=flat-square&amp;label=downloads&amp;color=4d69af" alt="Total RubyGems downloads"></a>
   <a href="rspec-rewind.gemspec"><img src="https://img.shields.io/badge/Ruby-3.1%2B-cc342d?style=flat-square&amp;logo=ruby&amp;logoColor=white" alt="Ruby &gt;= 3.1"></a>
   <a href="https://github.com/ydah/rspec-rewind/actions/workflows/main.yml"><img src="https://img.shields.io/github/actions/workflow/status/ydah/rspec-rewind/main.yml?style=flat-square&amp;branch=main&amp;label=CI" alt="CI status"></a>
-  <a href="LICENSE.txt"><img src="https://img.shields.io/badge/license-MIT-356aa0?style=flat-square" alt="MIT license"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ydah/rspec-rewind/actions/workflows/codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/ydah/rspec-rewind/codeql.yml?style=flat-square&amp;branch=main&amp;label=CodeQL" alt="CodeQL status"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-history-626b80?style=flat-square" alt="Changelog"></a>
-  <a href="https://github.com/ydah/rspec-rewind/issues"><img src="https://img.shields.io/github/issues/ydah/rspec-rewind?style=flat-square&amp;label=issues" alt="Open issues"></a>
-</p>
-
-<p align="center">
-  <a href="#installation">Installation</a> · <a href="#usage">Usage</a> · <a href="#development">Development</a> · <a href="#license">License</a>
+  <a href="https://ydah.github.io/rspec-rewind/">Website</a> · <a href="https://ydah.github.io/rspec-rewind/reference/">Reference Guide</a> · <a href="#installation">Installation</a> · <a href="#usage">Usage</a>
 </p>
 
 `rspec-rewind` retries RSpec examples with explicit retry counts, exception filters,
